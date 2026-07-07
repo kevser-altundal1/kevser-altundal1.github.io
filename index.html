@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pedagogia — Çocuk Edebiyatına Derinlikli Bir Bakış</title>
+<meta name="description" content="Çocuk kitaplarını pedagojik derinlik kriterleriyle eleştiren ve özgün çocuk hikayeleri üreten yapay zeka atölyesi.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Inter',sans-serif; color:#3d3247; line-height:1.6; overflow-x:hidden;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(139,95,191,.16), transparent 60%),
+      radial-gradient(900px 500px at -10% 25%, rgba(232,93,117,.13), transparent 55%),
+      radial-gradient(800px 500px at 50% 115%, rgba(58,166,160,.14), transparent 55%),
+      linear-gradient(180deg,#fdf9f3 0%,#faf3ea 100%);
+    min-height:100vh;
+  }
+
+  /* Yuzen dekorlar */
+  .deco { position:fixed; z-index:0; opacity:.3; pointer-events:none; user-select:none; }
+  .d1 { top:12%; left:5%;  font-size:34px; animation:f1 7s ease-in-out infinite alternate; }
+  .d2 { top:20%; right:6%; font-size:26px; animation:f2 9s ease-in-out infinite alternate; }
+  .d3 { bottom:20%; left:8%; font-size:28px; animation:f2 8s ease-in-out infinite alternate; }
+  .d4 { bottom:12%; right:9%; font-size:36px; animation:f1 10s ease-in-out infinite alternate; }
+  .d5 { top:55%; left:47%; font-size:22px; animation:f1 12s ease-in-out infinite alternate; }
+  @keyframes f1 { from{transform:translateY(0) rotate(-8deg)} to{transform:translateY(-24px) rotate(10deg)} }
+  @keyframes f2 { from{transform:translateY(-12px) rotate(6deg)} to{transform:translateY(12px) rotate(-8deg)} }
+
+  .wrap { position:relative; z-index:1; max-width:960px; margin:0 auto; padding:0 1.4rem; }
+
+  /* HERO */
+  .hero { text-align:center; padding:5.5rem 0 3rem; animation:fadeUp .8s ease both; }
+  .hero-emoji { font-size:4rem; display:inline-block; animation:bob 3.2s ease-in-out infinite;
+    filter:drop-shadow(0 10px 20px rgba(139,95,191,.35)); }
+  @keyframes bob { 0%,100%{transform:translateY(0) rotate(-4deg)} 50%{transform:translateY(-12px) rotate(5deg)} }
+  h1 {
+    font-family:'Fraunces',serif; font-weight:900; letter-spacing:.5px;
+    font-size:clamp(3rem,9vw,5.2rem); line-height:1.02; margin-top:.3rem;
+    background:linear-gradient(90deg,#e85d75,#8b5fbf,#3aa6a0,#e8a35d,#e85d75);
+    background-size:300% auto; -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent; animation:shine 9s linear infinite;
+  }
+  @keyframes shine { to{background-position:300% center} }
+  .tagline { font-size:1.15rem; color:#6d5f7e; font-weight:500; margin:.8rem auto 0; max-width:34rem; }
+  .tagline b { background:linear-gradient(90deg,#e85d75,#8b5fbf);
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+
+  .cta-row { margin-top:2.2rem; display:flex; gap:.9rem; justify-content:center; flex-wrap:wrap; }
+  .btn {
+    display:inline-block; text-decoration:none; font-weight:700; border-radius:999px;
+    padding:.95rem 2.4rem; transition:all .22s ease; font-size:1.02rem;
+  }
+  .btn-primary {
+    color:#fff; background:linear-gradient(135deg,#e85d75,#8b5fbf);
+    box-shadow:0 10px 28px rgba(139,95,191,.38);
+  }
+  .btn-primary:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 16px 38px rgba(139,95,191,.5); }
+  .btn-ghost { color:#5b4a6b; background:rgba(255,255,255,.85); border:1.5px solid #e6d7c3; }
+  .btn-ghost:hover { transform:translateY(-3px); border-color:#8b5fbf; color:#8b5fbf; }
+
+  /* KARTLAR */
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.1rem; padding:2.2rem 0 1rem; }
+  .card {
+    background:rgba(255,255,255,.78); backdrop-filter:blur(8px);
+    border:1px solid rgba(230,215,195,.8); border-radius:22px; padding:1.6rem 1.4rem;
+    box-shadow:0 12px 32px rgba(61,50,71,.08); transition:transform .25s ease, box-shadow .25s ease;
+    animation:fadeUp .8s ease both;
+  }
+  .card:nth-child(2){animation-delay:.12s} .card:nth-child(3){animation-delay:.24s}
+  .card:hover { transform:translateY(-6px); box-shadow:0 20px 44px rgba(61,50,71,.14); }
+  .card .ico { font-size:2rem; }
+  .card h3 { font-family:'Fraunces',serif; font-size:1.25rem; margin:.5rem 0 .35rem; }
+  .card p { color:#6d5f7e; font-size:.95rem; }
+
+  /* KRITERLER */
+  .kriter { padding:2.6rem 0; text-align:center; animation:fadeUp .8s ease both; }
+  .kriter h2 { font-family:'Fraunces',serif; font-size:1.9rem; margin-bottom:1.4rem; }
+  .pills { display:flex; flex-wrap:wrap; gap:.7rem; justify-content:center; }
+  .pill {
+    background:rgba(255,255,255,.85); border:1.5px solid #eee2d4; border-radius:999px;
+    padding:.55rem 1.3rem; font-weight:600; font-size:.95rem; color:#5b4a6b;
+    box-shadow:0 4px 12px rgba(61,50,71,.06); transition:all .2s ease;
+  }
+  .pill:hover { transform:translateY(-2px); border-color:#8b5fbf; color:#8b5fbf; }
+
+  /* HAKKINDA */
+  .about {
+    margin:2.4rem 0 3rem; padding:2rem 1.8rem; border-radius:26px;
+    background:rgba(255,255,255,.7); backdrop-filter:blur(8px);
+    border:1px solid rgba(230,215,195,.8); box-shadow:0 12px 32px rgba(61,50,71,.07);
+    animation:fadeUp .8s ease both;
+  }
+  .about h2 { font-family:'Fraunces',serif; font-size:1.6rem; margin-bottom:.6rem; }
+  .about p { color:#5f5370; }
+
+  footer { text-align:center; padding:2rem 0 2.6rem; color:#9c8fae; font-size:.9rem; }
+  footer a { color:#8b5fbf; text-decoration:none; font-weight:600; }
+  footer a:hover { text-decoration:underline; }
+
+  @keyframes fadeUp { from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:none} }
+  @media (max-width:640px){ .deco{display:none} .hero{padding-top:3.5rem} .btn{width:100%; text-align:center} }
+  @media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} }
+</style>
+</head>
+<body>
+  <div class="deco d1">⭐</div>
+  <div class="deco d2">🎈</div>
+  <div class="deco d3">🪁</div>
+  <div class="deco d4">🌙</div>
+  <div class="deco d5">✨</div>
+
+  <div class="wrap">
+    <section class="hero">
+      <span class="hero-emoji">📚</span>
+      <h1>Pedagogia</h1>
+      <p class="tagline">Çocuk edebiyatına <b>derinlikli</b> bir bakış — ticari klişeleri aşan
+      pedagojik eleştiri ve özgün hikaye atölyesi.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://kavscm-pedagogia.hf.space" target="_blank" rel="noopener">🚀 Uygulamayı Aç</a>
+        <a class="btn btn-ghost" href="https://github.com/kevser-altundal1/pedagogia" target="_blank" rel="noopener">Kaynak Kod</a>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <span class="ico">🔍</span>
+        <h3>Eleştir</h3>
+        <p>Bir kitap ya da film özetini yazın; sistem, metindeki tam öğeyi gösterip çocuğun
+        gelişimine somut etkisiyle birlikte keskin ama yapıcı bir eleştiri sunar.</p>
+      </div>
+      <div class="card">
+        <span class="ico">✍️</span>
+        <h3>Hikaye Oluştur</h3>
+        <p>Didaktik olmayan, duyusal imgelerle örülü, karakter derinliği taşıyan özgün çocuk
+        hikayeleri — parmak sallamadan düşündüren metinler.</p>
+      </div>
+      <div class="card">
+        <span class="ico">🧠</span>
+        <h3>Öğrenen Sistem</h3>
+        <p>Beğendiğiniz çıktıları öneri olarak gönderin; onaylanan her örnek sistemin
+        üslubunu kalıcı olarak zenginleştirir.</p>
+      </div>
+    </section>
+
+    <section class="kriter">
+      <h2>Dört Pedagojik Kriter</h2>
+      <div class="pills">
+        <span class="pill">1 · Eğiticilik / Didaktiklik Sınırı</span>
+        <span class="pill">2 · Karakter Derinliği</span>
+        <span class="pill">3 · Ticari Klişeler</span>
+        <span class="pill">4 · Pedagojik Tutarlılık</span>
+      </div>
+    </section>
+
+    <section class="about">
+      <h2>Proje Hakkında</h2>
+      <p>Pedagogia, çocuk kitaplarının ve filmlerinin yüzeysel ya da ticari kaygılarla
+      üretilmesini sorgulayan, içerikte felsefi ve pedagojik derinlik arayan bir yüksek
+      lisans tez çalışmasının uygulamasıdır. Sistem; RAG (Retrieval-Augmented Generation)
+      mimarisiyle, alan literatürüne ve geliştiricisinin kendi eleştiri-hikaye örneklerine
+      dayanarak üretim yapar.</p>
+    </section>
+
+    <footer>
+      <p>© 2026 · <a href="https://github.com/kevser-altundal1" target="_blank" rel="noopener">kevser-altundal1</a>
+      · <a href="https://kavscm-pedagogia.hf.space" target="_blank" rel="noopener">Pedagogia Uygulaması</a></p>
+    </footer>
+  </div>
+</body>
+</html>
